@@ -21,7 +21,6 @@ properties=(
     liveness_request_gets_ack
 )
 
-# Генерируем проверяющую программу.
 spin -a model_spin.pml > results/spin/generate.log 2>&1
 
 if [ ! -f pan.c ]; then
@@ -30,7 +29,6 @@ if [ ! -f pan.c ]; then
     exit 1
 fi
 
-# Компилируем проверяющую программу.
 gcc -O2 -o pan pan.c || exit 1
 
 for property in "${properties[@]}"; do
@@ -41,7 +39,6 @@ for property in "${properties[@]}"; do
     workdir="results/spin/$property"
     mkdir -p "$workdir"
 
-    # Проверка без fairness.
     rm -f model_spin.pml.trail
 
     ./pan -a -N "$property" > "$workdir/pan.log" 2>&1
@@ -55,7 +52,6 @@ for property in "${properties[@]}"; do
         fi
     fi
 
-    # Проверка с weak fairness.
     rm -f model_spin.pml.trail
 
     ./pan -a -f -N "$property" > "$workdir/pan_fair.log" 2>&1
