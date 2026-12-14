@@ -1,6 +1,5 @@
 # HW05 — Temporal Model Checking
 
-Модель: простой протокол Request–Response, по примеру `fywqgefgq1`.
 
 ## Состав
 
