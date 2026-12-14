@@ -1,0 +1,22 @@
+ltl safety_no_error: [] ((state!=error))
+ltl safety_ack_returns_idle: [] ((! ((state==ack))) || (<> ((state==idle))))
+ltl safety_idle_to_req: [] ((! ((state==idle))) || (<> ((state==req))))
+ltl liveness_request_gets_ack: [] ((! ((state==req))) || (<> ((state==ack))))
+starting claim 4
+Never claim moves to line 35	[(1)]
+  2:	proc  0 (RequestResponse:1) model_spin.pml:9 (state 1)	[((state==idle))]
+  2:	proc  0 (RequestResponse:1) model_spin.pml:10 (state 2)	[state = req]
+		state = req
+Never claim moves to line 34	[((!(!((state==req)))&&!((state==ack))))]
+  4:	proc  0 (RequestResponse:1) model_spin.pml:14 (state 4)	[((state==req))]
+  5:	proc  0 (RequestResponse:1) model_spin.pml:16 (state 5)	[state = req]
+  <<<<<START OF CYCLE>>>>>
+Never claim moves to line 39	[(!((state==ack)))]
+  7:	proc  0 (RequestResponse:1) model_spin.pml:14 (state 4)	[((state==req))]
+  8:	proc  0 (RequestResponse:1) model_spin.pml:16 (state 5)	[state = req]
+spin: trail ends after 8 steps
+#processes: 1
+		state = req
+  8:	proc  0 (RequestResponse:1) model_spin.pml:7 (state 13)
+  8:	proc  - (liveness_request_gets_ack:1) _spin_nvr.tmp:38 (state 10)
+1 processes created

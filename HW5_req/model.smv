@@ -1,0 +1,35 @@
+MODULE main
+
+VAR
+    state : {idle, req, ack, error};
+
+ASSIGN
+    init(state) := idle;
+
+    next(state) :=
+        case
+            state = idle  : req;
+            state = req   : {req, ack};
+            state = ack   : idle;
+            state = error : error;
+        esac;
+
+-- Safety: the error state is never reached.
+LTLSPEC NAME safety_no_error :=
+    G (state != error);
+
+-- Safety: after ack, the next state is idle.
+LTLSPEC NAME safety_ack_returns_idle :=
+    G ((state = ack) -> X (state = idle));
+
+-- Safety: after idle, the next state is req.
+LTLSPEC NAME safety_idle_to_req :=
+    G ((state = idle) -> X (state = req));
+
+-- Liveness: every request is eventually acknowledged.
+LTLSPEC NAME liveness_request_gets_ack :=
+    G ((state = req) -> F (state = ack));
+
+-- CTL: on every path, every request is eventually acknowledged.
+CTLSPEC NAME ctl_all_requests_get_ack :=
+    AG ((state = req) -> AF (state = ack));

@@ -1,0 +1,5 @@
+model_spin.pml.nvr:2:10: fatal error: safety_no_error: No such file or directory
+    2 | #include "safety_no_error"
+      |          ^~~~~~~~~~~~~~~~~
+compilation terminated.
+spin: preprocessing failed gcc -std=gnu99 -E -x c -DNXT "model_spin.pml.nvr" > "pan.pre"

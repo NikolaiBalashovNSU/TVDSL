@@ -1,0 +1,42 @@
+never safety_no_error {    /* !([] ((state!=error))) */
+T0_init:
+	do
+	:: atomic { (! (((state!=error)))) -> assert(!(! (((state!=error))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never safety_ack_returns_idle {    /* !([] ((! ((state==ack))) || (<> ((state==idle))))) */
+T0_init:
+	do
+	:: (! ((! ((state==ack)))) && ! (((state==idle)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((state==idle)))) -> goto accept_S4
+	od;
+}
+never safety_idle_to_req {    /* !([] ((! ((state==idle))) || (<> ((state==req))))) */
+T0_init:
+	do
+	:: (! ((! ((state==idle)))) && ! (((state==req)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((state==req)))) -> goto accept_S4
+	od;
+}
+never liveness_request_gets_ack {    /* !([] ((! ((state==req))) || (<> ((state==ack))))) */
+T0_init:
+	do
+	:: (! ((! ((state==req)))) && ! (((state==ack)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((state==ack)))) -> goto accept_S4
+	od;
+}

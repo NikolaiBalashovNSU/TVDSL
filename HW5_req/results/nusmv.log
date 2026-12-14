@@ -1,0 +1,36 @@
+*** This is NuSMV 2.7.1 (compiled on (unknown))
+*** Enabled addons are: compass
+*** For more information on NuSMV see <http://nusmv.fbk.eu>
+*** or email to <nusmv-users@list.fbk.eu>.
+*** Please report bugs to <Please report bugs to <nusmv-users@fbk.eu>>
+
+*** Copyright (c) 2010-2026, Fondazione Bruno Kessler
+
+*** This version of NuSMV is linked to the CUDD library version 2.4.1
+*** Copyright (c) 1995-2004, Regents of the University of Colorado
+
+-- specification AG (state = req -> AF state = ack)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: CTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 1.1 <-
+    state = idle
+  -- Loop starts here
+  -> State: 1.2 <-
+    state = req
+  -> State: 1.3 <-
+-- specification  G state != error  is true
+-- specification  G (state = ack ->  X state = idle)  is true
+-- specification  G (state = idle ->  X state = req)  is true
+-- specification  G (state = req ->  F state = ack)  is false
+-- as demonstrated by the following execution sequence
+Trace Description: LTL Counterexample 
+Trace Type: Counterexample 
+  -> State: 2.1 <-
+    state = idle
+  -- Loop starts here
+  -> State: 2.2 <-
+    state = req
+  -- Loop starts here
+  -> State: 2.3 <-
+  -> State: 2.4 <-
