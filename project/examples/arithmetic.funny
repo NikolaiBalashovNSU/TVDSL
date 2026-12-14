@@ -1,0 +1,12 @@
+function add(a: int, b: int) returns result: int {
+    result = a + b;
+}
+
+function factorial(n: int) returns result: int uses i: int {
+    result = 1;
+    i = 1;
+    while (i <= n) {
+        result = result * i;
+        i = i + 1;
+    }
+}

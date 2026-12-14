@@ -1,0 +1,11 @@
+function grow() returns result: int[] uses a: int[] {
+    a[0] = 42;
+    a[3] = 17;
+    result = a;
+}
+
+function copy_and_update(a: int[]) returns result: int[] {
+    b = a;
+    b[1] = 99;
+    result = a;
+}
